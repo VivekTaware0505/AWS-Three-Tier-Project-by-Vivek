@@ -1,1 +1,5 @@
-
+1. Create and attach an Internet Gateway.
+2. Create a public NAT Gateway in a public subnet with an Elastic IP; wait for Available.
+3. Associate the two public subnets with a public route table: local VPC route and `0.0.0.0/0 → IGW`.
+4. Associate both app subnets with app route tables: local VPC route and `0.0.0.0/0 → NAT Gateway`. One NAT is enough for a small lab; per-AZ NAT is preferable for availability.
+5. Associate DB subnets with a DB route table: local VPC route, no internet default route.
